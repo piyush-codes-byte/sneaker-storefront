@@ -9,7 +9,7 @@
 </head>
 <body>
   <div class="announcement">Free shipping on orders over $100 <span>·</span> Easy 30-day returns</div>
-  <header class="site-header"><a class="wordmark" href="#home" aria-label="Sole Studio home">sole<span>.</span></a><button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button><nav id="main-nav" class="main-nav" aria-label="Main navigation"><a href="#shop">Shop</a><a href="#story">Our story</a><a href="#newsletter">Journal</a></nav><div class="header-actions"><button class="icon-button search-button" aria-label="Search products"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button><button class="bag-button" aria-label="Shopping bag, 0 items">Bag <span id="bag-count">0</span></button></div></header>
+  <header class="site-header"><a class="wordmark" href="#home" aria-label="Sole Studio home">sole<span>.</span></a><button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button><nav id="main-nav" class="main-nav" aria-label="Main navigation"><a href="#shop">Shop</a><a href="#story">Our story</a><a href="#newsletter">Journal</a></nav><div class="header-actions"><button class="icon-button search-button" aria-label="Search products"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button><button class="account-button" aria-label="Open account">Account</button><button class="bag-button" aria-label="Shopping bag, 0 items">Bag <span id="bag-count">0</span></button></div></header>
   <main id="home">
     <section class="hero"><div class="hero-copy"><p class="eyebrow">A better kind of everyday</p><h1>Good shoes.<br>Good <em>moves.</em></h1><p class="hero-description">Considered sneakers for wherever the day takes you. Made to move, designed to stay.</p><a class="button button-dark" href="#shop">Find your pair <span>↗</span></a><div class="hero-note"><span class="note-mark">✳</span> Thoughtfully picked. Made to be lived in.</div></div><div class="hero-art" role="img" aria-label="Red and white sneaker against a warm studio backdrop"><div class="hero-image"></div><div class="hero-sticker">WALK<br>YOUR<br>WAY</div><div class="hero-caption"><span>01 / 04</span><span>THE EVERYDAY EDIT</span></div></div><div class="hero-side-label">COMFORT IN GOOD FORM — EST. 2024</div></section>
     <section class="trust-strip" aria-label="Our promises"><p>Made for all-day wear</p><span>✳</span><p>Better materials, better miles</p><span>✳</span><p>Good fit, no fuss</p></section>
@@ -27,5 +27,65 @@
     <section class="story-section" id="story"><div class="story-image" role="img" aria-label="A pair of sneakers ready for a weekend walk"></div><div class="story-copy"><p class="eyebrow">A little more thoughtful</p><h2>Less noise.<br>More <em>good steps.</em></h2><p>We think the best sneakers aren't the ones you save for someday. They're the ones you reach for on Monday, take the long way home in, and wear until they're part of the story.</p><a class="text-link" href="#newsletter">Get to know us <span>↗</span></a></div></section>
     <section class="newsletter" id="newsletter"><p class="eyebrow">Notes from the neighborhood</p><h2>A good thing<br>in your inbox.</h2><p>New pairs, good places, and small reasons to get outside. Every once in a while.</p><form class="newsletter-form"><label class="visually-hidden" for="email">Your email address</label><input id="email" type="email" placeholder="Your email address" required><button type="submit" aria-label="Subscribe">↗</button></form><p class="form-message" aria-live="polite"></p></section>
   </main>
+  <div class="overlay" id="cart-overlay" hidden>
+    <button class="overlay-backdrop" aria-label="Close shopping bag"></button>
+    <aside class="cart-drawer" aria-label="Shopping bag" aria-modal="true" role="dialog">
+      <div class="drawer-header"><div><p class="eyebrow">Your selection</p><h2>Shopping bag</h2></div><button class="close-button" data-close="cart-overlay" aria-label="Close shopping bag">×</button></div>
+      <div class="cart-items"></div>
+      <div class="cart-footer">
+        <div class="cart-summary"><span>Subtotal</span><strong id="cart-subtotal">$0</strong></div>
+        <p>Shipping calculated at checkout</p>
+        <button class="checkout-button" id="checkout-button" disabled>Checkout</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="modal-overlay" id="account-modal" hidden>
+    <div class="modal-card account-card" role="dialog" aria-modal="true" aria-labelledby="account-title">
+      <button class="close-button modal-close" data-close="account-modal" aria-label="Close account">×</button>
+      <div class="account-tabs" role="tablist"><button class="account-tab active" data-account-tab="login" role="tab" aria-selected="true">Log in</button><button class="account-tab" data-account-tab="signup" role="tab" aria-selected="false">Create account</button></div>
+      <form id="login-form" class="account-form">
+        <h2 id="account-title">Welcome back</h2>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Password<input type="password" name="password" autocomplete="current-password" minlength="4" required></label>
+        <button class="modal-primary" type="submit">Log in</button>
+        <p class="account-message" aria-live="polite"></p>
+      </form>
+      <form id="signup-form" class="account-form" hidden>
+        <h2>Create your account</h2>
+        <label>Name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Password<input type="password" name="password" autocomplete="new-password" minlength="4" required></label>
+        <button class="modal-primary" type="submit">Create account</button>
+        <p class="account-message" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="search-modal" hidden>
+    <div class="modal-card search-card" role="dialog" aria-modal="true" aria-label="Search products">
+      <button class="close-button modal-close" data-close="search-modal" aria-label="Close search">×</button>
+      <p class="eyebrow">Find your pair</p>
+      <input id="search-input" class="search-input" type="search" placeholder="Search sneakers..." autocomplete="off">
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="checkout-modal" hidden>
+    <div class="modal-card checkout-card" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <button class="close-button modal-close" data-close="checkout-modal" aria-label="Close checkout">×</button>
+      <div class="checkout-heading"><p class="eyebrow">Secure checkout</p><h2 id="checkout-title">Where should we send it?</h2></div>
+      <form id="checkout-form" class="checkout-form">
+        <label>Full name<input name="name" autocomplete="name" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label class="checkout-wide">Address<input name="address" autocomplete="street-address" required></label>
+        <label>City<input name="city" autocomplete="address-level2" required></label>
+        <label>Postal code<input name="postal" autocomplete="postal-code" required></label>
+        <div class="checkout-wide checkout-total"><span>Order total</span><strong id="checkout-total">$0</strong></div>
+        <button class="modal-primary checkout-wide" type="submit">Place demo order</button>
+      </form>
+    </div>
+  </div>
+  <div class="toast" role="status" aria-live="polite"></div>
   <footer class="site-footer"><a class="wordmark" href="#home">sole<span>.</span></a><p>Good shoes for wherever.</p><div class="footer-links"><a href="#shop">Shop</a><a href="#story">About</a><a href="mailto:hello@solestudio.example">Contact</a><span>© 2025 Sole Studio</span></div></footer>
 </body></html>

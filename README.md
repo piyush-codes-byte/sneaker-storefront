@@ -10,7 +10,11 @@ Open `index.html` in a browser. Product photography loads from Unsplash, and Goo
 
 - Responsive layout with a mobile navigation menu
 - Product category filters
-- Interactive add-to-bag count and favorites
+- Product search
+- Favorites
+- Persistent shopping bag with quantity controls
+- Demo checkout and order confirmation
+- Local account creation, login, and logout
 - Accessible newsletter form feedback
 - Reduced-motion support
 
